@@ -57,7 +57,8 @@ export default class ModelsCommand extends Command {
     }),
     filter: Flags.string({
       char: "f",
-      description: "Only show model ids containing this keyword (case-insensitive)",
+      description:
+        "Only show model ids containing this keyword (case-insensitive)",
       required: false,
     }),
     json: Flags.boolean({
@@ -108,11 +109,7 @@ export default class ModelsCommand extends Command {
     return models.filter((model) => model.id.toLowerCase().includes(needle));
   }
 
-  #renderList(
-    models: ProbedModel[],
-    total: number,
-    filter?: string,
-  ): void {
+  #renderList(models: ProbedModel[], total: number, filter?: string): void {
     if (models.length === 0) {
       const suffix = filter ? ` matching "${filter}"` : "";
       this.log(`No models found${suffix}.`);

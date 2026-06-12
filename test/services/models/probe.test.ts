@@ -98,10 +98,7 @@ describe("probeModels", () => {
     });
 
     expect(result.endpoint).toBe("https://api.openai.com/v1/models");
-    expect(result.models.map((m) => m.id)).toEqual([
-      "gpt-3.5-turbo",
-      "gpt-4o",
-    ]);
+    expect(result.models.map((m) => m.id)).toEqual(["gpt-3.5-turbo", "gpt-4o"]);
 
     const args = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     const init = args[1];
