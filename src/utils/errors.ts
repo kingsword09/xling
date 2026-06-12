@@ -187,3 +187,13 @@ export class CouncilError extends XlingError {
     this.name = "CouncilError";
   }
 }
+
+/**
+ * Error thrown when probing a provider's available models fails
+ */
+export class ModelProbeError extends XlingError {
+  constructor(message: string) {
+    super(message);
+    this.name = "ModelProbeError";
+  }
+}
