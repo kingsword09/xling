@@ -42,6 +42,42 @@ export async function promptUser(question: string): Promise<string> {
 }
 
 /**
+ * Prompt user for sensitive input (e.g., API keys) with the echo masked.
+ * Falls back to a normal prompt when stdin is not an interactive TTY.
+ */
+export async function promptSecret(question: string): Promise<string> {
+  if (!process.stdin.isTTY) {
+    return promptUser(question);
+  }
+
+  const rl = createReadlineInterface();
+  const output = process.stdout;
+
+  // Intercept readline's own echo so typed characters never reach the screen.
+  const mutableRl = rl as unknown as {
+    _writeToOutput?: (chunk: string) => void;
+  };
+  const original = mutableRl._writeToOutput?.bind(rl);
+  mutableRl._writeToOutput = (chunk: string) => {
+    // Allow the prompt text itself, mask everything the user types.
+    if (chunk.includes(question)) {
+      output.write(chunk);
+    }
+  };
+
+  return new Promise((resolve) => {
+    rl.question(question, (answer) => {
+      if (original) {
+        mutableRl._writeToOutput = original;
+      }
+      rl.close();
+      output.write("\n");
+      resolve(answer.trim());
+    });
+  });
+}
+
+/**
  * TTY streams for direct terminal I/O (useful when stdin is piped)
  */
 export interface TtyStreams {

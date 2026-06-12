@@ -39,13 +39,15 @@ xling/
 |  |- run.ts                 # Bundled into dist/run.js
 |  |- commands/              # oclif command files
 |  |  |- x/index.ts          # Quick launcher
+|  |  |- models/index.ts     # Provider model probe
 |  |  |- settings/{list,get,set,switch,inspect}.ts
 |  |- ui/                    # React 19 Web UI (Vite root, Tailwind 4)
 |  |- domain/                # Types, interfaces, validators
 |  |- services/
 |  |  |- launch/             # Launch adapters + dispatcher
 |  |  |- settings/           # Settings adapters, fsStore, dispatcher
-|  |- utils/                 # errors, logger, format, runner
+|  |  |- models/             # Provider model probe service
+|  |- utils/                 # errors, logger, format, runner, cli
 |- test/                     # Tests and fixtures
 |- dist/                     # tsdown output (commands, services, run.js)
 ```
@@ -133,6 +135,12 @@ bun test:coverage
 ./dist/run.js settings:switch hxi --tool claude --scope user
 ./dist/run.js settings:inspect --tool claude --scope user
 ./dist/run.js settings:inspect --tool codex --no-json
+
+# Models command (query available models from a provider)
+./dist/run.js models                                    # Interactive: prompt for URL and key
+./dist/run.js models -u https://api.openai.com/v1 -k sk-xxx
+./dist/run.js models --url https://openrouter.ai/api/v1 --key sk-xxx --filter claude
+./dist/run.js models -u https://api.siliconflow.cn/v1 -k sk-xxx --json
 ```
 
 > Lint and format configuration lives in `.oxlintrc.json` and `.oxfmtrc.json`. The enforced style uses double quotes, explicit semicolons, and ignores generated folders such as `dist/` and `node_modules/`.
@@ -190,6 +198,7 @@ All errors extend the shared `XlingError` base class in `src/utils/errors.ts`:
 | `PROperationError` | PR operation failure |
 | `WorktreeError` | Worktree operation failure |
 | `CouncilError` | Council/discussion operation failure |
+| `ModelProbeError` | Provider model probe failure |
 
 **Best Practice**: Always use custom error classes instead of generic `Error` for better error handling and debugging.
 
@@ -256,3 +265,19 @@ This codebase follows KISS, YAGNI, DRY, and SOLID principles. Here are concrete 
 - All errors extend the shared `XlingError` base class.
 - Runtime validation is powered by Zod.
 - Use `validateAndResolvePath()` in adapters to combine scope validation and path resolution.
+
+### Models Command
+
+The `xling models` command is a **read-only utility** that queries an OpenAI-compatible provider's `/v1/models` endpoint to discover available models. Key features:
+
+- **Interactive input**: prompts for URL and API key (key input masked via `promptSecret()`)
+- **Smart URL completion**: auto-appends `/v1/models` based on the input pattern
+- **Output options**: plain list (default), keyword-filtered list, or JSON
+- **No config side effects**: never reads/writes xling configuration files
+- **Use case**: verify API keys, explore new providers, compare model catalogs before adding them to `providers`
+
+Implementation:
+- Core logic: `src/services/models/probe.ts` (pure functions, injectable fetch for testing)
+- Command: `src/commands/models/index.ts`
+- Tests: `test/services/models/probe.test.ts` (100% coverage for URL resolution, parsing, error cases)
+- Docs: `docs/models.md`
