@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { Sidebar } from "@/ui/components/Sidebar";
 import { ChatInterface } from "@/ui/components/ChatInterface";
 import { NewSessionDialog } from "@/ui/components/NewSessionDialog";
@@ -16,6 +16,12 @@ import {
 import { I18nProvider, useI18n, Locale } from "@/ui/i18n";
 import { exportAllSessionsFromApi } from "@/ui/lib/export";
 import { ProxyConsole } from "@/ui/proxy/ProxyConsole";
+
+const SettingsWorkspace = lazy(() =>
+  import("@/ui/settings/SettingsWorkspace").then((module) => ({
+    default: module.SettingsWorkspace,
+  })),
+);
 
 interface Session {
   id: string;
@@ -349,6 +355,27 @@ function AppContent() {
 }
 
 function App() {
+  if (
+    typeof window !== "undefined" &&
+    (window.location.pathname === "/settings" ||
+      window.location.pathname.startsWith("/settings/"))
+  ) {
+    return (
+      <Suspense
+        fallback={
+          <div
+            className="settings-workspace settings-workspace--loading"
+            data-settings-ui
+          >
+            <span>正在加载配置编辑器</span>
+          </div>
+        }
+      >
+        <SettingsWorkspace />
+      </Suspense>
+    );
+  }
+
   return (
     <I18nProvider>
       <AppContent />

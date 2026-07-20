@@ -5,6 +5,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as os from "node:os";
+import { randomUUID } from "node:crypto";
 import * as toml from "smol-toml";
 import {
   ConfigFileNotFoundError,
@@ -68,24 +69,43 @@ function writeConfigFile(
   serializer: (data: ConfigObject) => string,
   backup = true,
 ): void {
+  writeTextFile(filepath, serializer(data), backup);
+}
+
+/**
+ * Atomically write UTF-8 text while preserving the existing file mode.
+ */
+export function writeTextFile(
+  filepath: string,
+  content: string,
+  backup = true,
+): void {
   const resolvedPath = resolveHome(filepath);
-
-  // Ensure the destination directory exists
   ensureDir(path.dirname(resolvedPath));
-
-  // Backup the existing file if needed
-  if (backup && fs.existsSync(resolvedPath)) {
-    const backupPath = `${resolvedPath}.bak`;
-    fs.copyFileSync(resolvedPath, backupPath);
-  }
+  const exists = fs.existsSync(resolvedPath);
+  const tempPath = path.join(
+    path.dirname(resolvedPath),
+    `.${path.basename(resolvedPath)}.${process.pid}.${randomUUID()}.tmp`,
+  );
 
   try {
-    // Atomic write: temporary file then rename
-    const tempPath = `${resolvedPath}.tmp`;
-    fs.writeFileSync(tempPath, serializer(data), "utf-8");
+    if (backup && exists) {
+      fs.copyFileSync(resolvedPath, `${resolvedPath}.bak`);
+    }
+
+    const mode = exists ? fs.statSync(resolvedPath).mode : 0o600;
+    fs.writeFileSync(tempPath, content, {
+      encoding: "utf-8",
+      flag: "wx",
+      mode,
+    });
     fs.renameSync(tempPath, resolvedPath);
   } catch (error) {
     throw new FileWriteError(resolvedPath, (error as Error).message);
+  } finally {
+    if (fs.existsSync(tempPath)) {
+      fs.unlinkSync(tempPath);
+    }
   }
 }
 

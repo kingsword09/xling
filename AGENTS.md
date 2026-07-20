@@ -135,6 +135,7 @@ bun test:coverage
 ./dist/run.js settings:switch hxi --tool claude --scope user
 ./dist/run.js settings:inspect --tool claude --scope user
 ./dist/run.js settings:inspect --tool codex --no-json
+./dist/run.js settings:ui                         # Local browser editor (Claude/Codex/Pi/ZCode/Droid)
 
 # Models command (query available models from a provider)
 ./dist/run.js models                                    # Interactive: prompt for URL and key
@@ -281,3 +282,15 @@ Implementation:
 - Command: `src/commands/models/index.ts`
 - Tests: `test/services/models/probe.test.ts` (100% coverage for URL resolution, parsing, error cases)
 - Docs: `docs/models.md`
+
+### Browser Configuration Workspace
+
+The `xling settings:ui` command serves a token-protected local React workspace on `127.0.0.1:3456` by default. It edits a fixed allowlist of Claude, Codex, Pi, ZCode App/CLI, and Factory Droid JSON/TOML files with a syntax-aware CodeMirror editor, validates and auto-formats syntax before saving, detects external modifications, and uses atomic writes with `.bak` backups. Credential stores, logs, sessions, databases, and certificates are deliberately excluded.
+
+Implementation:
+- Paths/catalog: `src/services/settings/ui/catalog.ts`
+- Validation and file operations: `src/services/settings/ui/store.ts`
+- Local HTTP server: `src/services/settings/ui/server.ts`
+- Command: `src/commands/settings/ui.ts`
+- React workspace: `src/ui/settings/SettingsWorkspace.tsx`
+- Tests: `test/services/settings/ui{Catalog,Store,Server}.test.ts`

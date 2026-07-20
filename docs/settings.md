@@ -2,9 +2,56 @@
 
 ## Overview
 
-The `settings` command provides a unified interface for managing configuration settings across multiple AI CLI tools: Claude Code, Codex, Gemini CLI, and the xling prompt router.
+The `settings` command provides a unified interface for managing configuration settings across multiple AI CLI tools. CLI subcommands support Claude Code, Codex, Gemini CLI, and the xling prompt router; the local browser workspace supports Claude, Codex, Pi, ZCode, and Factory Droid.
 
 ## Commands
+
+### settings:ui
+
+Open a local browser workspace with branded tool switching on the left and a syntax-aware JSON/TOML editor on the right. The editor includes highlighting, line numbers, folding, bracket matching, automatic closing, search, indentation, and inline syntax diagnostics. Saving automatically formats JSON with two-space indentation and TOML with Taplo while preserving comments.
+
+**Usage:**
+```bash
+xling settings:ui [OPTIONS]
+```
+
+**Options:**
+- `-p, --port <port>`: Local server port; use `0` for automatic OS allocation [default: 3456]
+- `--open/--no-open`: Open the default browser [default: open]
+
+**Examples:**
+```bash
+# Build once, then open the configuration workspace
+bun run build
+./dist/run.js settings:ui
+
+# Start without opening a browser
+./dist/run.js settings:ui --port 4567 --no-open
+
+# Let the operating system select any free port
+./dist/run.js settings:ui --port 0
+```
+
+The command binds only to `127.0.0.1`. If the default port is occupied, it automatically tries the next nine ports; an explicitly supplied non-zero port remains strict and reports a clear error when unavailable. A one-time URL token is exchanged for an `HttpOnly`, `SameSite=Strict` cookie before the workspace loads. The API accepts only fixed document IDs, validates and formats JSON/TOML before saving, detects edits made by another process, creates `.bak` files, and writes through an atomic rename.
+
+| Tool | Browser-editable files |
+|------|------------------------|
+| Claude | `~/.claude/settings.json`, `.claude/settings.json`, `.claude/settings.local.json` |
+| Codex | `$CODEX_HOME/config.toml` or `~/.codex/config.toml` |
+| Pi | `$PI_CODING_AGENT_DIR/settings.json`, `$PI_CODING_AGENT_DIR/models.json`, `.pi/settings.json` |
+| ZCode CLI Agent | `~/.zcode/cli/config.json` |
+| ZCode App | `~/.zcode/v2/config.json`, `~/.zcode/v2/setting.json` |
+| Factory Droid | `~/.factory/settings.json`, `~/.factory/settings.local.json`, `~/.factory/mcp.json`, `.factory/settings.json`, `.factory/settings.local.json`, `.factory/mcp.json` |
+
+ZCode CLI Agent and ZCode Desktop App do not share configuration files:
+
+- `~/.zcode/cli/config.json` controls the command-line Agent, including providers, models, permissions, MCP, plugins, and skills.
+- `~/.zcode/v2/config.json` stores the Desktop App provider catalog and endpoint/account parameters.
+- `~/.zcode/v2/setting.json` stores Desktop App preferences and local state such as language, terminal behavior, recent projects, and workspace state.
+
+`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `PI_CODING_AGENT_DIR`, and `ZCODE_DATA_BASE_DIR` are honored. Windows paths use `%USERPROFILE%` and native separators. Pi `auth.json`, Codex `auth.json`, ZCode `credentials.json`, Factory authentication/history/session data, logs, SQLite databases, and certificates are intentionally excluded.
+
+---
 
 ### settings:list
 
