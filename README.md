@@ -34,6 +34,7 @@ Together, `xling` is more than just a tool; it's an intelligent partner that amp
 - **Command Shortcuts**: Define custom aliases for frequently used commands with `sx`
 - **Multiple Scopes**: Support for user, project, local, and system-level configurations
 - **Profile/Variant Switching**: Swap Codex profiles or Claude settings variants safely
+- **Browser Config Desk**: Edit Claude, Codex, Pi, ZCode App/CLI, and Factory Droid configuration with syntax highlighting and format-on-save from one local workspace
 - **JSON Output**: Machine-readable output for scripting
 - **Type Safe**: Built with TypeScript for reliability
 
@@ -76,7 +77,7 @@ place.
 - `council`: Ask multiple models the same question, have them cross-judge, and return the winning or synthesized answer.
 - `proxy`: Start an OpenAI-compatible proxy with load balancing, API key rotation, and optional access key protection.
 - `sx`: Execute command shortcuts/aliases defined in xling config.
-- `settings:list|get|set|switch|inspect|sync|auth`: Inspect, edit, switch, sync, and manage Codex auth profiles across scopes.
+- `settings:ui|list|get|set|switch|inspect|sync|auth`: Edit configs in a local browser, inspect scopes, switch profiles, sync files, and manage Codex auth profiles.
 - `git:prc|prr|prv`: Create, checkout, and view GitHub pull requests with automatic gh/git fallbacks.
 - `git:wta|wtl|wtp|wtr|wts`: Manage git worktrees (add/list/prune/remove/switch) with guard rails and subshell support.
 - `version`: Print the installed xling version.
@@ -84,6 +85,7 @@ place.
 ### Web UI (React 19)
 
 - `discuss --ui` and `council --ui` serve a React 19 + React DOM 19 interface built with Vite 7 and Tailwind CSS 4 from `dist/ui` (port 3000 by default).
+- `settings:ui` opens a local-only CodeMirror editor for Claude, Codex, Pi, separate ZCode App/CLI files, and Factory Droid settings/MCP files (port 3456 by default).
 - Build the bundle with `bun run build` (runs `build:ui`) or `bun run build:ui` after frontend changes so the CLI can find `dist/ui`.
 - For live UI development, run `bunx vite dev --config vite.config.ts --host --port 3000` from the repo root; keep the port aligned with the discuss server default.
 
@@ -106,6 +108,7 @@ place.
 
 #### Settings management
 
+- [`settings:ui`](docs/settings.md#settingsui): open the local browser configuration workspace with validation, backups, and external-edit detection.
 - [`settings:list`](docs/settings.md#settingslist): summarize which config files exist per tool/scope (JSON or table view).
 - [`settings:get`](docs/settings.md#settingsget): print the raw config (or a specific Claude variant) for auditing and backups.
 - [`settings:set`](docs/settings.md#settingsset): open the target config in your editor of choice; handles variant creation.

@@ -238,966 +238,6 @@
         "index.js"
       ]
     },
-    "p": {
-      "aliases": [],
-      "args": {
-        "prompt": {
-          "description": "The prompt text",
-          "name": "prompt",
-          "required": false
-        }
-      },
-      "description": "\n    Send prompts to AI models using xling's built-in router (default) or\n    delegate to CLI tools like codex exec, claude -p, or gemini.\n\n    The xling router uses configured providers in ~/.claude/xling.json\n    with automatic failover and model routing.\n\n    Use --tool to bypass the router and call CLI tools directly.\n  ",
-      "examples": [
-        {
-          "description": "Simple prompt",
-          "command": "<%= config.bin %> <%= command.id %> \"Explain quantum computing\""
-        },
-        {
-          "description": "Specify model",
-          "command": "<%= config.bin %> <%= command.id %> --model gpt-4-turbo \"Write a poem\""
-        },
-        {
-          "description": "Read from file",
-          "command": "<%= config.bin %> <%= command.id %> -f README.md \"Summarize this\""
-        },
-        {
-          "description": "Read from stdin",
-          "command": "git diff | <%= config.bin %> <%= command.id %> --stdin \"Review this diff\""
-        },
-        {
-          "description": "JSON output",
-          "command": "<%= config.bin %> <%= command.id %> --json \"What is 2+2?\""
-        },
-        {
-          "description": "Directly run codex exec (bypass xling providers)",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex \"Summarize this repo\""
-        },
-        {
-          "description": "Use Claude Code CLI with yolo by default",
-          "command": "<%= config.bin %> <%= command.id %> --tool claude \"Review this diff\""
-        },
-        {
-          "description": "Shorthand for Codex backend (matches x command flag)",
-          "command": "<%= config.bin %> <%= command.id %> -t codex \"Hello\""
-        },
-        {
-          "description": "Use Gemini CLI headless prompt",
-          "command": "<%= config.bin %> <%= command.id %> -t gemini \"Summarize this diff\""
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "Choose backend: xling router (default) or call codex/claude/gemini CLI directly",
-          "name": "tool",
-          "required": false,
-          "default": "xling",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "xling",
-            "codex",
-            "claude",
-            "gemini"
-          ],
-          "type": "option"
-        },
-        "yolo": {
-          "description": "Use yolo flags when calling codex/claude/gemini directly (skip permission prompts)",
-          "name": "yolo",
-          "required": false,
-          "allowNo": true,
-          "type": "boolean"
-        },
-        "model": {
-          "char": "m",
-          "description": "Model to use (defaults to configured defaultModel)",
-          "name": "model",
-          "required": false,
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "prompt": {
-          "char": "p",
-          "description": "Prompt text (alternative to positional arg)",
-          "name": "prompt",
-          "required": false,
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "system": {
-          "char": "s",
-          "description": "System prompt",
-          "name": "system",
-          "required": false,
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "file": {
-          "char": "f",
-          "description": "Read additional context from file",
-          "name": "file",
-          "required": false,
-          "hasDynamicHelp": false,
-          "multiple": true,
-          "type": "option"
-        },
-        "stdin": {
-          "description": "Read prompt from stdin",
-          "name": "stdin",
-          "required": false,
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "temperature": {
-          "char": "T",
-          "description": "Temperature (0.0-2.0)",
-          "name": "temperature",
-          "required": false,
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "max-tokens": {
-          "description": "Maximum tokens to generate",
-          "name": "max-tokens",
-          "required": false,
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "json": {
-          "description": "Output as JSON",
-          "name": "json",
-          "required": false,
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "stream": {
-          "description": "Stream output (default: true)",
-          "name": "stream",
-          "required": false,
-          "allowNo": true,
-          "type": "boolean"
-        },
-        "interactive": {
-          "char": "i",
-          "description": "Enter interactive chat mode after first response",
-          "name": "interactive",
-          "required": false,
-          "allowNo": false,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "p",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Execute prompts via xling router or AI CLI tools",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "p",
-        "index.js"
-      ]
-    },
-    "settings:auth": {
-      "aliases": [],
-      "args": {},
-      "description": "\n    Save, list, and delete auth profiles for Codex.\n    Use settings:switch to switch between auth profiles and providers.\n\n    Auth profiles allow you to save multiple Codex login credentials\n    and switch between them without having to logout and login again.\n  ",
-      "examples": [
-        {
-          "description": "List all saved auth profiles",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex"
-        },
-        {
-          "description": "Save current auth as a named profile",
-          "command": "<%= config.bin %> <%= command.id %> --save personal --tool codex"
-        },
-        {
-          "description": "Overwrite an existing profile",
-          "command": "<%= config.bin %> <%= command.id %> --save personal --tool codex --force"
-        },
-        {
-          "description": "Delete an auth profile",
-          "command": "<%= config.bin %> <%= command.id %> --delete old-account --tool codex"
-        },
-        {
-          "description": "Restore a saved auth profile back to auth.json",
-          "command": "<%= config.bin %> <%= command.id %> --restore personal --tool codex"
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "AI CLI tool (currently only codex is supported)",
-          "name": "tool",
-          "default": "codex",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "codex"
-          ],
-          "type": "option"
-        },
-        "save": {
-          "char": "s",
-          "description": "Save current auth as a named profile",
-          "name": "save",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "delete": {
-          "char": "d",
-          "description": "Delete an auth profile",
-          "name": "delete",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "restore": {
-          "char": "r",
-          "description": "Restore a saved auth profile back to auth.json",
-          "name": "restore",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "force": {
-          "char": "f",
-          "description": "Overwrite existing profile without confirmation",
-          "name": "force",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "json": {
-          "description": "Output JSON instead of text",
-          "name": "json",
-          "allowNo": false,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:auth",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Manage saved auth profiles",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "auth.js"
-      ]
-    },
-    "settings:get": {
-      "aliases": [],
-      "args": {
-        "name": {
-          "description": "Claude variant name (optional). Example: settings:get hxi",
-          "name": "name",
-          "required": false
-        }
-      },
-      "description": "\n    Print the entire configuration file for the selected tool/scope.\n    Output format depends on the file type (JSON, TOML, etc.).\n  ",
-      "examples": [
-        {
-          "description": "Print Claude user settings (raw file)",
-          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user"
-        },
-        {
-          "description": "Inspect a Claude variant by name",
-          "command": "<%= config.bin %> <%= command.id %> hxi --tool claude --scope user"
-        },
-        {
-          "description": "Dump Codex config as JSON for scripting",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex --json"
-        },
-        {
-          "description": "View xling prompt router config (if present)",
-          "command": "<%= config.bin %> <%= command.id %> --tool xling --scope user"
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "AI CLI tool to manage",
-          "name": "tool",
-          "default": "claude",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "claude",
-            "codex",
-            "gemini",
-            "xling"
-          ],
-          "type": "option"
-        },
-        "scope": {
-          "char": "s",
-          "description": "Configuration scope",
-          "name": "scope",
-          "default": "user",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "user",
-            "project",
-            "local",
-            "system"
-          ],
-          "type": "option"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:get",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "View configuration file contents",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "get.js"
-      ]
-    },
-    "settings": {
-      "aliases": [],
-      "args": {},
-      "description": "\n    Unified settings management for multiple AI CLI tools.\n\n    Supported tools:\n    - Claude Code: Manage user, project, and local settings\n    - Codex: Manage model providers, auth profiles, and settings\n    - Gemini CLI: Manage user, project, and system settings\n    - xling: Manage shortcuts and proxy configuration\n\n    Use subcommands to list, view, edit, switch, and sync configurations.\n  ",
-      "examples": [
-        {
-          "description": "List Claude user settings",
-          "command": "<%= config.bin %> <%= command.id %>:list --tool claude"
-        },
-        {
-          "description": "List Codex providers and auth profiles",
-          "command": "<%= config.bin %> <%= command.id %>:list --tool codex"
-        },
-        {
-          "description": "View full Gemini configuration",
-          "command": "<%= config.bin %> <%= command.id %>:get --tool gemini"
-        },
-        {
-          "description": "Switch Codex profile",
-          "command": "<%= config.bin %> <%= command.id %>:switch oss --tool codex"
-        },
-        {
-          "description": "Edit Claude settings",
-          "command": "<%= config.bin %> <%= command.id %>:set --tool claude"
-        },
-        {
-          "description": "Sync config between Claude and Codex",
-          "command": "<%= config.bin %> <%= command.id %>:sync"
-        }
-      ],
-      "flags": {},
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Manage AI tool settings (Claude, Codex, Gemini, xling)",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "index.js"
-      ]
-    },
-    "settings:inspect": {
-      "aliases": [],
-      "args": {},
-      "description": "\n    Display information about the configuration file, including:\n    - File path\n    - Existence status\n    - File size\n    - Last modified date\n    - File contents (if exists)\n  ",
-      "examples": [
-        {
-          "description": "Inspect Claude user settings with JSON output",
-          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user"
-        },
-        {
-          "description": "Inspect Codex config with human-readable output",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex --no-json"
-        },
-        {
-          "description": "Check Gemini system-level config location",
-          "command": "<%= config.bin %> <%= command.id %> -t gemini -s system --no-json"
-        },
-        {
-          "description": "Confirm xling shortcut config exists",
-          "command": "<%= config.bin %> <%= command.id %> --tool xling"
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "AI CLI tool to manage",
-          "name": "tool",
-          "default": "claude",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "claude",
-            "codex",
-            "gemini",
-            "xling"
-          ],
-          "type": "option"
-        },
-        "scope": {
-          "char": "s",
-          "description": "Configuration scope",
-          "name": "scope",
-          "default": "user",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "user",
-            "project",
-            "local",
-            "system"
-          ],
-          "type": "option"
-        },
-        "json": {
-          "description": "Output JSON (default)",
-          "name": "json",
-          "allowNo": true,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:inspect",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Inspect configuration file status",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "inspect.js"
-      ]
-    },
-    "settings:list": {
-      "aliases": [],
-      "args": {},
-      "description": "\n    Display all configuration settings for the specified AI CLI tool.\n    Supports multiple scopes (user, project, local, system).\n    For Codex, output includes model providers and saved auth profiles.\n  ",
-      "examples": [
-        {
-          "description": "List Claude user settings (YAML-style summary)",
-          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user"
-        },
-        {
-          "description": "Show Codex providers and auth profiles in a table",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex --scope user --table"
-        },
-        {
-          "description": "Inspect Gemini project settings as JSON",
-          "command": "<%= config.bin %> <%= command.id %> -t gemini -s project --json"
-        },
-        {
-          "description": "Check xling shortcut config location",
-          "command": "<%= config.bin %> <%= command.id %> --tool xling --scope user"
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "AI CLI tool to manage",
-          "name": "tool",
-          "default": "claude",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "claude",
-            "codex",
-            "gemini",
-            "xling"
-          ],
-          "type": "option"
-        },
-        "scope": {
-          "char": "s",
-          "description": "Configuration scope",
-          "name": "scope",
-          "default": "user",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "user",
-            "project",
-            "local",
-            "system"
-          ],
-          "type": "option"
-        },
-        "json": {
-          "description": "Output JSON instead of text summary",
-          "name": "json",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "table": {
-          "description": "Render table output instead of JSON",
-          "name": "table",
-          "allowNo": false,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:list",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "List all settings for a tool",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "list.js"
-      ]
-    },
-    "settings:set": {
-      "aliases": [],
-      "args": {},
-      "description": "\n    Create or open settings files for AI CLI tools in your preferred editor,\n    or interactively add Codex model providers.\n\n    For Claude: provide --name to edit settings.<name>.json (default: settings.json).\n    For Codex: answer prompts to create a [model_providers.<name>] entry.\n    For Xling: edits ~/.claude/xling.json configuration.\n  ",
-      "examples": [
-        {
-          "description": "Create or edit a Claude variant in VS Code",
-          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user --name hxi"
-        },
-        {
-          "description": "Open Claude project settings in Cursor without JSON output",
-          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope project --name default --ide cursor --no-json"
-        },
-        {
-          "description": "Add a Codex provider interactively",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex --scope user"
-        },
-        {
-          "description": "Edit xling shortcut config in Cursor",
-          "command": "<%= config.bin %> <%= command.id %> --tool xling --ide cursor"
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "AI CLI tool to manage",
-          "name": "tool",
-          "default": "claude",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "claude",
-            "codex",
-            "gemini",
-            "xling"
-          ],
-          "type": "option"
-        },
-        "scope": {
-          "char": "s",
-          "description": "Configuration scope",
-          "name": "scope",
-          "default": "user",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "user",
-            "project",
-            "local",
-            "system"
-          ],
-          "type": "option"
-        },
-        "name": {
-          "description": "Claude variant name or Codex provider key. Defaults to prompt input if omitted.",
-          "name": "name",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "ide": {
-          "description": "Editor command or alias (default: code for VS Code)",
-          "name": "ide",
-          "default": "code",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "json": {
-          "description": "Output JSON (default)",
-          "name": "json",
-          "allowNo": true,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:set",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Edit settings or add model providers",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "set.js"
-      ]
-    },
-    "settings:switch": {
-      "aliases": [],
-      "args": {
-        "profile": {
-          "description": "Profile name to switch to",
-          "name": "profile",
-          "required": false
-        }
-      },
-      "description": "\n    Switch to a different profile configuration for Codex,\n    activate a specific settings.<variant>.json for Claude,\n    or switch the default model for Xling prompt router.\n\n    For Codex, you can switch between:\n    - Auth profiles (saved login credentials)\n    - Model providers (API endpoints)\n    - Named profiles (from config.toml)\n\n    For Xling, you can switch between any model from configured providers.\n    Run without arguments for interactive selection.\n  ",
-      "examples": [
-        {
-          "description": "Switch Codex to an auth profile (saved login)",
-          "command": "<%= config.bin %> <%= command.id %> personal --tool codex"
-        },
-        {
-          "description": "Switch Codex to a provider",
-          "command": "<%= config.bin %> <%= command.id %> my-provider --tool codex"
-        },
-        {
-          "description": "Interactive selection for Codex",
-          "command": "<%= config.bin %> <%= command.id %> --tool codex"
-        },
-        {
-          "description": "Activate a Claude variant (user scope)",
-          "command": "<%= config.bin %> <%= command.id %> hxi --tool claude --scope user"
-        },
-        {
-          "description": "Force-apply Claude variant and emit JSON for scripts",
-          "command": "<%= config.bin %> <%= command.id %> hxi --tool claude --scope user --force --json"
-        },
-        {
-          "description": "Keep a backup while switching Claude settings",
-          "command": "<%= config.bin %> <%= command.id %> stable --tool claude --backup"
-        },
-        {
-          "description": "Interactive model selection for Xling",
-          "command": "<%= config.bin %> <%= command.id %> --tool xling"
-        },
-        {
-          "description": "Switch Xling default model directly",
-          "command": "<%= config.bin %> <%= command.id %> claude-sonnet-4-20250514 --tool xling"
-        }
-      ],
-      "flags": {
-        "tool": {
-          "char": "t",
-          "description": "AI CLI tool to manage",
-          "name": "tool",
-          "default": "claude",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "claude",
-            "codex",
-            "gemini",
-            "xling"
-          ],
-          "type": "option"
-        },
-        "scope": {
-          "char": "s",
-          "description": "Configuration scope",
-          "name": "scope",
-          "default": "user",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "options": [
-            "user",
-            "project",
-            "local",
-            "system"
-          ],
-          "type": "option"
-        },
-        "json": {
-          "description": "Output JSON instead of interactive text",
-          "name": "json",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "force": {
-          "description": "Skip confirmation prompts (Claude only)",
-          "name": "force",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "backup": {
-          "description": "Create a .bak backup when switching (Claude only)",
-          "name": "backup",
-          "allowNo": false,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:switch",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Switch between profiles or settings variants",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "switch.js"
-      ]
-    },
-    "settings:sync": {
-      "aliases": [],
-      "args": {},
-      "description": "\n    Copy Claude Code config.toml into Codex (default) or reverse the direction\n    with --reverse. Shows a diff first, then lets you choose overwrite,\n    backup+overwrite, or cancel (similar to settings:switch).\n    Use --force to skip prompts.\n  ",
-      "examples": [
-        {
-          "description": "Sync Claude -> Codex with optional backup",
-          "command": "<%= config.bin %> <%= command.id %>"
-        },
-        {
-          "description": "Dry-run and emit JSON (no writes)",
-          "command": "<%= config.bin %> <%= command.id %> --dry-run --json"
-        },
-        {
-          "description": "Explicitly set source/target paths",
-          "command": "<%= config.bin %> <%= command.id %> --source ~/.claude/config.toml --target ~/.codex/config.toml"
-        },
-        {
-          "description": "Reverse sync (Codex -> Claude)",
-          "command": "<%= config.bin %> <%= command.id %> --reverse"
-        }
-      ],
-      "flags": {
-        "source": {
-          "description": "Path to Claude Code config.toml",
-          "name": "source",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "target": {
-          "description": "Path to Codex config.toml",
-          "name": "target",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "backup": {
-          "description": "Create a .bak of the target before overwriting",
-          "name": "backup",
-          "allowNo": true,
-          "type": "boolean"
-        },
-        "dryRun": {
-          "description": "Show what would change without writing files",
-          "name": "dryRun",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "force": {
-          "description": "Apply without prompts (overwrites unless --backup is set)",
-          "name": "force",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "json": {
-          "description": "Output JSON instead of human-readable text",
-          "name": "json",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "reverse": {
-          "description": "Reverse sync: copy Codex config.toml into Claude Code config.toml",
-          "name": "reverse",
-          "allowNo": false,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "settings:sync",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Sync config.toml between Claude Code and Codex",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "settings",
-        "sync.js"
-      ]
-    },
-    "version": {
-      "aliases": [],
-      "args": {},
-      "description": "Displays the version from package.json.",
-      "examples": [
-        {
-          "description": "Print the installed CLI version",
-          "command": "<%= config.bin %> <%= command.id %>"
-        },
-        {
-          "description": "Shortcut using the built-in flag",
-          "command": "<%= config.bin %> --version"
-        }
-      ],
-      "flags": {},
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "version",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Show the current xling version",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "version",
-        "index.js"
-      ]
-    },
-    "proxy": {
-      "aliases": [],
-      "args": {},
-      "description": "Boot a local proxy server that forwards requests to configured upstream AI providers.\n\nFeatures:\n- OpenAI Chat Completions API (/v1/chat/completions)\n- Anthropic Messages API (/v1/messages) with automatic format conversion\n- OpenAI Responses API (/responses) for Codex CLI compatibility\n- Multiple upstream providers with automatic failover\n- Load balancing strategies: round-robin, random, weighted, failover\n- API key rotation with automatic cooldown on errors\n- Model mapping and aliasing\n- Optional access key protection\n- Optional DevTools-style UI on the same port (pass --ui)\n\nConfiguration is read from ~/.claude/xling.json under the 'proxy' section.",
-      "examples": [
-        {
-          "description": "Start proxy server on default port (4320)",
-          "command": "<%= config.bin %> <%= command.id %>"
-        },
-        {
-          "description": "Start on custom port with access key protection",
-          "command": "<%= config.bin %> <%= command.id %> --port 8080 --access-key my-secret-key"
-        },
-        {
-          "description": "Bind to all interfaces for external access",
-          "command": "<%= config.bin %> <%= command.id %> --host 0.0.0.0"
-        },
-        {
-          "description": "Start with verbose logging disabled",
-          "command": "<%= config.bin %> <%= command.id %> --no-logger"
-        },
-        {
-          "description": "Start proxy with DevTools-style UI on the same port",
-          "command": "<%= config.bin %> <%= command.id %> --ui"
-        }
-      ],
-      "flags": {
-        "port": {
-          "char": "p",
-          "description": "Port for the proxy server",
-          "name": "port",
-          "default": 4320,
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "host": {
-          "description": "Host/interface to bind",
-          "name": "host",
-          "default": "127.0.0.1",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "access-key": {
-          "char": "k",
-          "description": "Access key for proxy authentication (overrides config file)",
-          "name": "access-key",
-          "hasDynamicHelp": false,
-          "multiple": false,
-          "type": "option"
-        },
-        "logger": {
-          "description": "Enable request logging",
-          "name": "logger",
-          "allowNo": true,
-          "type": "boolean"
-        },
-        "verbose": {
-          "char": "v",
-          "description": "Enable verbose logging (full request/response bodies)",
-          "name": "verbose",
-          "allowNo": false,
-          "type": "boolean"
-        },
-        "ui": {
-          "description": "Serve DevTools-style proxy UI on the same host/port",
-          "name": "ui",
-          "allowNo": false,
-          "type": "boolean"
-        }
-      },
-      "hasDynamicHelp": false,
-      "hiddenAliases": [],
-      "id": "proxy",
-      "pluginAlias": "xling",
-      "pluginName": "xling",
-      "pluginType": "core",
-      "strict": true,
-      "summary": "Start an OpenAI-compatible proxy server with load balancing and key rotation",
-      "enableJsonFlag": false,
-      "isESM": true,
-      "relativePath": [
-        "dist",
-        "commands",
-        "proxy",
-        "index.js"
-      ]
-    },
     "git": {
       "aliases": [],
       "args": {},
@@ -1949,6 +989,267 @@
         "wts.js"
       ]
     },
+    "p": {
+      "aliases": [],
+      "args": {
+        "prompt": {
+          "description": "The prompt text",
+          "name": "prompt",
+          "required": false
+        }
+      },
+      "description": "\n    Send prompts to AI models using xling's built-in router (default) or\n    delegate to CLI tools like codex exec, claude -p, or gemini.\n\n    The xling router uses configured providers in ~/.claude/xling.json\n    with automatic failover and model routing.\n\n    Use --tool to bypass the router and call CLI tools directly.\n  ",
+      "examples": [
+        {
+          "description": "Simple prompt",
+          "command": "<%= config.bin %> <%= command.id %> \"Explain quantum computing\""
+        },
+        {
+          "description": "Specify model",
+          "command": "<%= config.bin %> <%= command.id %> --model gpt-4-turbo \"Write a poem\""
+        },
+        {
+          "description": "Read from file",
+          "command": "<%= config.bin %> <%= command.id %> -f README.md \"Summarize this\""
+        },
+        {
+          "description": "Read from stdin",
+          "command": "git diff | <%= config.bin %> <%= command.id %> --stdin \"Review this diff\""
+        },
+        {
+          "description": "JSON output",
+          "command": "<%= config.bin %> <%= command.id %> --json \"What is 2+2?\""
+        },
+        {
+          "description": "Directly run codex exec (bypass xling providers)",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex \"Summarize this repo\""
+        },
+        {
+          "description": "Use Claude Code CLI with yolo by default",
+          "command": "<%= config.bin %> <%= command.id %> --tool claude \"Review this diff\""
+        },
+        {
+          "description": "Shorthand for Codex backend (matches x command flag)",
+          "command": "<%= config.bin %> <%= command.id %> -t codex \"Hello\""
+        },
+        {
+          "description": "Use Gemini CLI headless prompt",
+          "command": "<%= config.bin %> <%= command.id %> -t gemini \"Summarize this diff\""
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "Choose backend: xling router (default) or call codex/claude/gemini CLI directly",
+          "name": "tool",
+          "required": false,
+          "default": "xling",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "xling",
+            "codex",
+            "claude",
+            "gemini"
+          ],
+          "type": "option"
+        },
+        "yolo": {
+          "description": "Use yolo flags when calling codex/claude/gemini directly (skip permission prompts)",
+          "name": "yolo",
+          "required": false,
+          "allowNo": true,
+          "type": "boolean"
+        },
+        "model": {
+          "char": "m",
+          "description": "Model to use (defaults to configured defaultModel)",
+          "name": "model",
+          "required": false,
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "prompt": {
+          "char": "p",
+          "description": "Prompt text (alternative to positional arg)",
+          "name": "prompt",
+          "required": false,
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "system": {
+          "char": "s",
+          "description": "System prompt",
+          "name": "system",
+          "required": false,
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "file": {
+          "char": "f",
+          "description": "Read additional context from file",
+          "name": "file",
+          "required": false,
+          "hasDynamicHelp": false,
+          "multiple": true,
+          "type": "option"
+        },
+        "stdin": {
+          "description": "Read prompt from stdin",
+          "name": "stdin",
+          "required": false,
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "temperature": {
+          "char": "T",
+          "description": "Temperature (0.0-2.0)",
+          "name": "temperature",
+          "required": false,
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "max-tokens": {
+          "description": "Maximum tokens to generate",
+          "name": "max-tokens",
+          "required": false,
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "json": {
+          "description": "Output as JSON",
+          "name": "json",
+          "required": false,
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "stream": {
+          "description": "Stream output (default: true)",
+          "name": "stream",
+          "required": false,
+          "allowNo": true,
+          "type": "boolean"
+        },
+        "interactive": {
+          "char": "i",
+          "description": "Enter interactive chat mode after first response",
+          "name": "interactive",
+          "required": false,
+          "allowNo": false,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "p",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Execute prompts via xling router or AI CLI tools",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "p",
+        "index.js"
+      ]
+    },
+    "proxy": {
+      "aliases": [],
+      "args": {},
+      "description": "Boot a local proxy server that forwards requests to configured upstream AI providers.\n\nFeatures:\n- OpenAI Chat Completions API (/v1/chat/completions)\n- Anthropic Messages API (/v1/messages) with automatic format conversion\n- OpenAI Responses API (/responses) for Codex CLI compatibility\n- Multiple upstream providers with automatic failover\n- Load balancing strategies: round-robin, random, weighted, failover\n- API key rotation with automatic cooldown on errors\n- Model mapping and aliasing\n- Optional access key protection\n- Optional DevTools-style UI on the same port (pass --ui)\n\nConfiguration is read from ~/.claude/xling.json under the 'proxy' section.",
+      "examples": [
+        {
+          "description": "Start proxy server on default port (4320)",
+          "command": "<%= config.bin %> <%= command.id %>"
+        },
+        {
+          "description": "Start on custom port with access key protection",
+          "command": "<%= config.bin %> <%= command.id %> --port 8080 --access-key my-secret-key"
+        },
+        {
+          "description": "Bind to all interfaces for external access",
+          "command": "<%= config.bin %> <%= command.id %> --host 0.0.0.0"
+        },
+        {
+          "description": "Start with verbose logging disabled",
+          "command": "<%= config.bin %> <%= command.id %> --no-logger"
+        },
+        {
+          "description": "Start proxy with DevTools-style UI on the same port",
+          "command": "<%= config.bin %> <%= command.id %> --ui"
+        }
+      ],
+      "flags": {
+        "port": {
+          "char": "p",
+          "description": "Port for the proxy server",
+          "name": "port",
+          "default": 4320,
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "host": {
+          "description": "Host/interface to bind",
+          "name": "host",
+          "default": "127.0.0.1",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "access-key": {
+          "char": "k",
+          "description": "Access key for proxy authentication (overrides config file)",
+          "name": "access-key",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "logger": {
+          "description": "Enable request logging",
+          "name": "logger",
+          "allowNo": true,
+          "type": "boolean"
+        },
+        "verbose": {
+          "char": "v",
+          "description": "Enable verbose logging (full request/response bodies)",
+          "name": "verbose",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "ui": {
+          "description": "Serve DevTools-style proxy UI on the same host/port",
+          "name": "ui",
+          "allowNo": false,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "proxy",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Start an OpenAI-compatible proxy server with load balancing and key rotation",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "proxy",
+        "index.js"
+      ]
+    },
     "sx": {
       "aliases": [],
       "args": {
@@ -1996,6 +1297,38 @@
         "dist",
         "commands",
         "sx",
+        "index.js"
+      ]
+    },
+    "version": {
+      "aliases": [],
+      "args": {},
+      "description": "Displays the version from package.json.",
+      "examples": [
+        {
+          "description": "Print the installed CLI version",
+          "command": "<%= config.bin %> <%= command.id %>"
+        },
+        {
+          "description": "Shortcut using the built-in flag",
+          "command": "<%= config.bin %> --version"
+        }
+      ],
+      "flags": {},
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "version",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Show the current xling version",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "version",
         "index.js"
       ]
     },
@@ -2123,7 +1456,725 @@
         "x",
         "index.js"
       ]
+    },
+    "settings:auth": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Save, list, and delete auth profiles for Codex.\n    Use settings:switch to switch between auth profiles and providers.\n\n    Auth profiles allow you to save multiple Codex login credentials\n    and switch between them without having to logout and login again.\n  ",
+      "examples": [
+        {
+          "description": "List all saved auth profiles",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex"
+        },
+        {
+          "description": "Save current auth as a named profile",
+          "command": "<%= config.bin %> <%= command.id %> --save personal --tool codex"
+        },
+        {
+          "description": "Overwrite an existing profile",
+          "command": "<%= config.bin %> <%= command.id %> --save personal --tool codex --force"
+        },
+        {
+          "description": "Delete an auth profile",
+          "command": "<%= config.bin %> <%= command.id %> --delete old-account --tool codex"
+        },
+        {
+          "description": "Restore a saved auth profile back to auth.json",
+          "command": "<%= config.bin %> <%= command.id %> --restore personal --tool codex"
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "AI CLI tool (currently only codex is supported)",
+          "name": "tool",
+          "default": "codex",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "codex"
+          ],
+          "type": "option"
+        },
+        "save": {
+          "char": "s",
+          "description": "Save current auth as a named profile",
+          "name": "save",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "delete": {
+          "char": "d",
+          "description": "Delete an auth profile",
+          "name": "delete",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "restore": {
+          "char": "r",
+          "description": "Restore a saved auth profile back to auth.json",
+          "name": "restore",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "force": {
+          "char": "f",
+          "description": "Overwrite existing profile without confirmation",
+          "name": "force",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "json": {
+          "description": "Output JSON instead of text",
+          "name": "json",
+          "allowNo": false,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:auth",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Manage saved auth profiles",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "auth.js"
+      ]
+    },
+    "settings:get": {
+      "aliases": [],
+      "args": {
+        "name": {
+          "description": "Claude variant name (optional). Example: settings:get hxi",
+          "name": "name",
+          "required": false
+        }
+      },
+      "description": "\n    Print the entire configuration file for the selected tool/scope.\n    Output format depends on the file type (JSON, TOML, etc.).\n  ",
+      "examples": [
+        {
+          "description": "Print Claude user settings (raw file)",
+          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user"
+        },
+        {
+          "description": "Inspect a Claude variant by name",
+          "command": "<%= config.bin %> <%= command.id %> hxi --tool claude --scope user"
+        },
+        {
+          "description": "Dump Codex config as JSON for scripting",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex --json"
+        },
+        {
+          "description": "View xling prompt router config (if present)",
+          "command": "<%= config.bin %> <%= command.id %> --tool xling --scope user"
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "AI CLI tool to manage",
+          "name": "tool",
+          "default": "claude",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "claude",
+            "codex",
+            "gemini",
+            "xling"
+          ],
+          "type": "option"
+        },
+        "scope": {
+          "char": "s",
+          "description": "Configuration scope",
+          "name": "scope",
+          "default": "user",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "user",
+            "project",
+            "local",
+            "system"
+          ],
+          "type": "option"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:get",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "View configuration file contents",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "get.js"
+      ]
+    },
+    "settings": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Unified settings management for multiple AI CLI tools.\n\n    Supported tools:\n    - Claude Code: Manage user, project, and local settings\n    - Codex: Manage model providers, auth profiles, and settings\n    - Gemini CLI: Manage user, project, and system settings\n    - xling: Manage shortcuts and proxy configuration\n    - Browser workspace: Edit Claude, Codex, Pi, ZCode, and Droid files in one place\n\n    Use subcommands to list, view, edit, switch, and sync configurations.\n  ",
+      "examples": [
+        {
+          "description": "List Claude user settings",
+          "command": "<%= config.bin %> <%= command.id %>:list --tool claude"
+        },
+        {
+          "description": "List Codex providers and auth profiles",
+          "command": "<%= config.bin %> <%= command.id %>:list --tool codex"
+        },
+        {
+          "description": "View full Gemini configuration",
+          "command": "<%= config.bin %> <%= command.id %>:get --tool gemini"
+        },
+        {
+          "description": "Switch Codex profile",
+          "command": "<%= config.bin %> <%= command.id %>:switch oss --tool codex"
+        },
+        {
+          "description": "Edit Claude settings",
+          "command": "<%= config.bin %> <%= command.id %>:set --tool claude"
+        },
+        {
+          "description": "Sync config between Claude and Codex",
+          "command": "<%= config.bin %> <%= command.id %>:sync"
+        },
+        {
+          "description": "Open the browser configuration workspace",
+          "command": "<%= config.bin %> <%= command.id %>:ui"
+        }
+      ],
+      "flags": {},
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Manage AI tool settings",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "index.js"
+      ]
+    },
+    "settings:inspect": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Display information about the configuration file, including:\n    - File path\n    - Existence status\n    - File size\n    - Last modified date\n    - File contents (if exists)\n  ",
+      "examples": [
+        {
+          "description": "Inspect Claude user settings with JSON output",
+          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user"
+        },
+        {
+          "description": "Inspect Codex config with human-readable output",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex --no-json"
+        },
+        {
+          "description": "Check Gemini system-level config location",
+          "command": "<%= config.bin %> <%= command.id %> -t gemini -s system --no-json"
+        },
+        {
+          "description": "Confirm xling shortcut config exists",
+          "command": "<%= config.bin %> <%= command.id %> --tool xling"
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "AI CLI tool to manage",
+          "name": "tool",
+          "default": "claude",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "claude",
+            "codex",
+            "gemini",
+            "xling"
+          ],
+          "type": "option"
+        },
+        "scope": {
+          "char": "s",
+          "description": "Configuration scope",
+          "name": "scope",
+          "default": "user",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "user",
+            "project",
+            "local",
+            "system"
+          ],
+          "type": "option"
+        },
+        "json": {
+          "description": "Output JSON (default)",
+          "name": "json",
+          "allowNo": true,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:inspect",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Inspect configuration file status",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "inspect.js"
+      ]
+    },
+    "settings:list": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Display all configuration settings for the specified AI CLI tool.\n    Supports multiple scopes (user, project, local, system).\n    For Codex, output includes model providers and saved auth profiles.\n  ",
+      "examples": [
+        {
+          "description": "List Claude user settings (YAML-style summary)",
+          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user"
+        },
+        {
+          "description": "Show Codex providers and auth profiles in a table",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex --scope user --table"
+        },
+        {
+          "description": "Inspect Gemini project settings as JSON",
+          "command": "<%= config.bin %> <%= command.id %> -t gemini -s project --json"
+        },
+        {
+          "description": "Check xling shortcut config location",
+          "command": "<%= config.bin %> <%= command.id %> --tool xling --scope user"
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "AI CLI tool to manage",
+          "name": "tool",
+          "default": "claude",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "claude",
+            "codex",
+            "gemini",
+            "xling"
+          ],
+          "type": "option"
+        },
+        "scope": {
+          "char": "s",
+          "description": "Configuration scope",
+          "name": "scope",
+          "default": "user",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "user",
+            "project",
+            "local",
+            "system"
+          ],
+          "type": "option"
+        },
+        "json": {
+          "description": "Output JSON instead of text summary",
+          "name": "json",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "table": {
+          "description": "Render table output instead of JSON",
+          "name": "table",
+          "allowNo": false,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:list",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "List all settings for a tool",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "list.js"
+      ]
+    },
+    "settings:set": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Create or open settings files for AI CLI tools in your preferred editor,\n    or interactively add Codex model providers.\n\n    For Claude: provide --name to edit settings.<name>.json (default: settings.json).\n    For Codex: answer prompts to create a [model_providers.<name>] entry.\n    For Xling: edits ~/.claude/xling.json configuration.\n  ",
+      "examples": [
+        {
+          "description": "Create or edit a Claude variant in VS Code",
+          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope user --name hxi"
+        },
+        {
+          "description": "Open Claude project settings in Cursor without JSON output",
+          "command": "<%= config.bin %> <%= command.id %> --tool claude --scope project --name default --ide cursor --no-json"
+        },
+        {
+          "description": "Add a Codex provider interactively",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex --scope user"
+        },
+        {
+          "description": "Edit xling shortcut config in Cursor",
+          "command": "<%= config.bin %> <%= command.id %> --tool xling --ide cursor"
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "AI CLI tool to manage",
+          "name": "tool",
+          "default": "claude",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "claude",
+            "codex",
+            "gemini",
+            "xling"
+          ],
+          "type": "option"
+        },
+        "scope": {
+          "char": "s",
+          "description": "Configuration scope",
+          "name": "scope",
+          "default": "user",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "user",
+            "project",
+            "local",
+            "system"
+          ],
+          "type": "option"
+        },
+        "name": {
+          "description": "Claude variant name or Codex provider key. Defaults to prompt input if omitted.",
+          "name": "name",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "ide": {
+          "description": "Editor command or alias (default: code for VS Code)",
+          "name": "ide",
+          "default": "code",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "json": {
+          "description": "Output JSON (default)",
+          "name": "json",
+          "allowNo": true,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:set",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Edit settings or add model providers",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "set.js"
+      ]
+    },
+    "settings:switch": {
+      "aliases": [],
+      "args": {
+        "profile": {
+          "description": "Profile name to switch to",
+          "name": "profile",
+          "required": false
+        }
+      },
+      "description": "\n    Switch to a different profile configuration for Codex,\n    activate a specific settings.<variant>.json for Claude,\n    or switch the default model for Xling prompt router.\n\n    For Codex, you can switch between:\n    - Auth profiles (saved login credentials)\n    - Model providers (API endpoints)\n    - Named profiles (from config.toml)\n\n    For Xling, you can switch between any model from configured providers.\n    Run without arguments for interactive selection.\n  ",
+      "examples": [
+        {
+          "description": "Switch Codex to an auth profile (saved login)",
+          "command": "<%= config.bin %> <%= command.id %> personal --tool codex"
+        },
+        {
+          "description": "Switch Codex to a provider",
+          "command": "<%= config.bin %> <%= command.id %> my-provider --tool codex"
+        },
+        {
+          "description": "Interactive selection for Codex",
+          "command": "<%= config.bin %> <%= command.id %> --tool codex"
+        },
+        {
+          "description": "Activate a Claude variant (user scope)",
+          "command": "<%= config.bin %> <%= command.id %> hxi --tool claude --scope user"
+        },
+        {
+          "description": "Force-apply Claude variant and emit JSON for scripts",
+          "command": "<%= config.bin %> <%= command.id %> hxi --tool claude --scope user --force --json"
+        },
+        {
+          "description": "Keep a backup while switching Claude settings",
+          "command": "<%= config.bin %> <%= command.id %> stable --tool claude --backup"
+        },
+        {
+          "description": "Interactive model selection for Xling",
+          "command": "<%= config.bin %> <%= command.id %> --tool xling"
+        },
+        {
+          "description": "Switch Xling default model directly",
+          "command": "<%= config.bin %> <%= command.id %> claude-sonnet-4-20250514 --tool xling"
+        }
+      ],
+      "flags": {
+        "tool": {
+          "char": "t",
+          "description": "AI CLI tool to manage",
+          "name": "tool",
+          "default": "claude",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "claude",
+            "codex",
+            "gemini",
+            "xling"
+          ],
+          "type": "option"
+        },
+        "scope": {
+          "char": "s",
+          "description": "Configuration scope",
+          "name": "scope",
+          "default": "user",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "options": [
+            "user",
+            "project",
+            "local",
+            "system"
+          ],
+          "type": "option"
+        },
+        "json": {
+          "description": "Output JSON instead of interactive text",
+          "name": "json",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "force": {
+          "description": "Skip confirmation prompts (Claude only)",
+          "name": "force",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "backup": {
+          "description": "Create a .bak backup when switching (Claude only)",
+          "name": "backup",
+          "allowNo": false,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:switch",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Switch between profiles or settings variants",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "switch.js"
+      ]
+    },
+    "settings:sync": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Copy Claude Code config.toml into Codex (default) or reverse the direction\n    with --reverse. Shows a diff first, then lets you choose overwrite,\n    backup+overwrite, or cancel (similar to settings:switch).\n    Use --force to skip prompts.\n  ",
+      "examples": [
+        {
+          "description": "Sync Claude -> Codex with optional backup",
+          "command": "<%= config.bin %> <%= command.id %>"
+        },
+        {
+          "description": "Dry-run and emit JSON (no writes)",
+          "command": "<%= config.bin %> <%= command.id %> --dry-run --json"
+        },
+        {
+          "description": "Explicitly set source/target paths",
+          "command": "<%= config.bin %> <%= command.id %> --source ~/.claude/config.toml --target ~/.codex/config.toml"
+        },
+        {
+          "description": "Reverse sync (Codex -> Claude)",
+          "command": "<%= config.bin %> <%= command.id %> --reverse"
+        }
+      ],
+      "flags": {
+        "source": {
+          "description": "Path to Claude Code config.toml",
+          "name": "source",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "target": {
+          "description": "Path to Codex config.toml",
+          "name": "target",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "backup": {
+          "description": "Create a .bak of the target before overwriting",
+          "name": "backup",
+          "allowNo": true,
+          "type": "boolean"
+        },
+        "dryRun": {
+          "description": "Show what would change without writing files",
+          "name": "dryRun",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "force": {
+          "description": "Apply without prompts (overwrites unless --backup is set)",
+          "name": "force",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "json": {
+          "description": "Output JSON instead of human-readable text",
+          "name": "json",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "reverse": {
+          "description": "Reverse sync: copy Codex config.toml into Claude Code config.toml",
+          "name": "reverse",
+          "allowNo": false,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:sync",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Sync config.toml between Claude Code and Codex",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "sync.js"
+      ]
+    },
+    "settings:ui": {
+      "aliases": [],
+      "args": {},
+      "description": "\n    Start a local-only configuration workspace for Claude, Codex, Pi, ZCode, and Droid.\n\n    The server exposes only a fixed allowlist of configuration files, validates\n    JSON/TOML before saving, provides syntax-aware editing, detects external\n    edits, and creates a .bak file on every overwrite. Credential stores, logs,\n    sessions, databases, and certificates are never exposed.\n  ",
+      "examples": [
+        {
+          "description": "Open the configuration workspace",
+          "command": "<%= config.bin %> <%= command.id %>"
+        },
+        {
+          "description": "Use a custom port without opening the browser",
+          "command": "<%= config.bin %> <%= command.id %> --port 4567 --no-open"
+        }
+      ],
+      "flags": {
+        "port": {
+          "char": "p",
+          "description": "Local port (default: 3456; use 0 to let the OS choose a free port)",
+          "name": "port",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "open": {
+          "description": "Open the workspace in the default browser",
+          "name": "open",
+          "allowNo": true,
+          "type": "boolean"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "settings:ui",
+      "pluginAlias": "xling",
+      "pluginName": "xling",
+      "pluginType": "core",
+      "strict": true,
+      "summary": "Edit AI tool configuration files in a local browser",
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "settings",
+        "ui.js"
+      ]
     }
   },
-  "version": "0.11.2"
+  "version": "0.12.0"
 }

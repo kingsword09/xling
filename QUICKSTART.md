@@ -54,6 +54,7 @@ This starts Claude Code with yolo mode enabled (skips permission prompts).
 ```bash
 ./dist/run.js settings:list --tool claude
 ./dist/run.js settings:get --tool codex
+./dist/run.js settings:ui
 ```
 
 ## Configuration

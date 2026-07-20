@@ -101,6 +101,62 @@ export interface InspectResult {
 }
 
 /**
+ * Browser configuration workspace types.
+ *
+ * These intentionally live beside the domain types instead of reusing
+ * ToolId: the browser exposes a different, read/write-safe surface (Pi,
+ * ZCode, and Droid are not launch adapters yet).
+ */
+export type SettingsUiToolId = "claude" | "codex" | "pi" | "zcode" | "droid";
+export type SettingsUiFormat = "json" | "toml";
+export type SettingsUiSource = "user" | "project" | "local" | "app" | "cli";
+
+export interface SettingsUiDocumentSummary {
+  id: string;
+  tool: SettingsUiToolId;
+  label: string;
+  description: string;
+  format: SettingsUiFormat;
+  source: SettingsUiSource;
+  path: string;
+  displayPath: string;
+  exists: boolean;
+  sensitive: boolean;
+  size?: number;
+  lastModified?: string;
+}
+
+export interface SettingsUiToolSummary {
+  id: SettingsUiToolId;
+  label: string;
+  description: string;
+  documents: SettingsUiDocumentSummary[];
+}
+
+export interface SettingsUiCatalog {
+  tools: SettingsUiToolSummary[];
+  cwd: string;
+  platform: NodeJS.Platform;
+}
+
+export interface SettingsUiValidationError {
+  message: string;
+  line?: number;
+  column?: number;
+}
+
+export interface SettingsUiValidation {
+  valid: boolean;
+  error?: SettingsUiValidationError;
+}
+
+export interface SettingsUiDocument extends SettingsUiDocumentSummary {
+  content: string;
+  revision: string | null;
+  validation: SettingsUiValidation;
+}
+
+/**
  * Launch-related types
  */
 

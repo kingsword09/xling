@@ -1,12 +1,12 @@
 /**
  * settings command (main entry point)
- * Manage configuration for AI CLI tools (Claude Code, Codex, Gemini CLI)
+ * Manage configuration for AI CLI tools
  */
 
 import { Command } from "@oclif/core";
 
 export default class Settings extends Command {
-  static summary = "Manage AI tool settings (Claude, Codex, Gemini, xling)";
+  static summary = "Manage AI tool settings";
 
   static description = `
     Unified settings management for multiple AI CLI tools.
@@ -16,6 +16,7 @@ export default class Settings extends Command {
     - Codex: Manage model providers, auth profiles, and settings
     - Gemini CLI: Manage user, project, and system settings
     - xling: Manage shortcuts and proxy configuration
+    - Browser workspace: Edit Claude, Codex, Pi, ZCode, and Droid files in one place
 
     Use subcommands to list, view, edit, switch, and sync configurations.
   `;
@@ -44,6 +45,10 @@ export default class Settings extends Command {
     {
       description: "Sync config between Claude and Codex",
       command: "<%= config.bin %> <%= command.id %>:sync",
+    },
+    {
+      description: "Open the browser configuration workspace",
+      command: "<%= config.bin %> <%= command.id %>:ui",
     },
   ];
 

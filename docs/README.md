@@ -20,7 +20,7 @@ below expand on each workflow.
 
 ## Settings
 
-- [`settings:list|get|set|switch|inspect|sync|auth`](./settings.md): Inspect, edit, and switch Claude, Codex, Gemini, or xling configs across scopes.
+- [`settings:ui|list|get|set|switch|inspect|sync|auth`](./settings.md): Edit Claude, Codex, Pi, ZCode, and Factory Droid files in a local browser, or inspect and switch CLI-managed configs across scopes.
 
 ## Git Workflows
 
