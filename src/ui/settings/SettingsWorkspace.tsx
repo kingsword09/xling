@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   CheckCircle2,
+  Database,
   FileCode,
   FileJson,
   Folder,
@@ -15,7 +16,15 @@ import {
   Terminal,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import type {
   SettingsUiCatalog,
@@ -34,6 +43,12 @@ import {
   validateSettingsDocument,
 } from "./api.ts";
 import { ConfigCodeEditor } from "./ConfigCodeEditor.tsx";
+
+const loadModelCatalogPanel = () =>
+  import("./ModelCatalogPanel.tsx").then((module) => ({
+    default: module.ModelCatalogPanel,
+  }));
+const LazyModelCatalogPanel = lazy(loadModelCatalogPanel);
 
 const SOURCE_LABELS: Record<SettingsUiDocumentSummary["source"], string> = {
   user: "用户",
@@ -146,6 +161,7 @@ export function SettingsWorkspace() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
+  const [modelCatalogOpen, setModelCatalogOpen] = useState(false);
   const saveRef = useRef<() => void>(() => undefined);
 
   const dirty = document !== null && content !== baseline;
@@ -426,6 +442,10 @@ export function SettingsWorkspace() {
     if (!conflict) setError(null);
   };
 
+  const closeModelCatalog = useCallback(() => {
+    setModelCatalogOpen(false);
+  }, []);
+
   if (catalogLoading && !catalog) {
     return (
       <div
@@ -468,7 +488,10 @@ export function SettingsWorkspace() {
     : Folder;
 
   return (
-    <div className="settings-workspace" data-settings-ui>
+    <div
+      className={`settings-workspace${modelCatalogOpen ? " has-model-catalog" : ""}`}
+      data-settings-ui
+    >
       <aside className="settings-sidebar">
         <header className="settings-brand">
           <div className="settings-brand-mark" aria-hidden="true">
@@ -589,6 +612,19 @@ export function SettingsWorkspace() {
                 {notice}
               </span>
             ) : null}
+            <button
+              className={`settings-button settings-button--catalog${modelCatalogOpen ? " is-active" : ""}`}
+              type="button"
+              aria-controls="settings-model-catalog"
+              aria-expanded={modelCatalogOpen}
+              title="查询模型能力、上下文、价格并生成配置片段"
+              onPointerEnter={() => void loadModelCatalogPanel()}
+              onFocus={() => void loadModelCatalogPanel()}
+              onClick={() => setModelCatalogOpen((current) => !current)}
+            >
+              <Database size={16} aria-hidden="true" />
+              <span>模型目录</span>
+            </button>
             <button
               className="settings-icon-button"
               type="button"
@@ -750,6 +786,26 @@ export function SettingsWorkspace() {
           </div>
         )}
       </main>
+
+      {modelCatalogOpen ? (
+        <Suspense
+          fallback={
+            <aside
+              id="settings-model-catalog"
+              className="settings-model-catalog settings-model-catalog--loading"
+              aria-label="正在加载模型目录"
+            >
+              <LoaderCircle className="settings-spin" aria-hidden="true" />
+              <span>正在加载模型目录</span>
+            </aside>
+          }
+        >
+          <LazyModelCatalogPanel
+            currentDocument={visibleDocument}
+            onClose={closeModelCatalog}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

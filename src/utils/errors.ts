@@ -197,3 +197,13 @@ export class ModelProbeError extends XlingError {
     this.name = "ModelProbeError";
   }
 }
+
+/**
+ * Error thrown when the public model metadata catalog cannot be loaded.
+ */
+export class ModelCatalogError extends XlingError {
+  constructor(message: string) {
+    super(message);
+    this.name = "ModelCatalogError";
+  }
+}

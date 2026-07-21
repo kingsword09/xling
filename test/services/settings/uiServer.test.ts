@@ -8,6 +8,7 @@ import {
   createSettingsUiServer,
   createSettingsUiServerWithFallback,
 } from "@/services/settings/ui/server.ts";
+import { ModelCatalogService } from "@/services/settings/ui/modelCatalog.ts";
 
 const servers: http.Server[] = [];
 const temporaryDirectories: string[] = [];
@@ -26,7 +27,7 @@ afterEach(async () => {
   }
 });
 
-async function startServer() {
+async function startServer(modelCatalogService?: ModelCatalogService) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "xling-settings-server-"));
   const home = path.join(root, "home");
   const cwd = path.join(root, "project");
@@ -48,6 +49,7 @@ async function startServer() {
     homeDirectory: home,
     env: {},
     uiDirectory,
+    ...(modelCatalogService ? { modelCatalogService } : {}),
   });
   servers.push(context.server);
   return {
@@ -151,6 +153,54 @@ describe("settings UI server", () => {
       }),
     });
     expect(conflict.status).toBe(409);
+  });
+
+  test("proxies the protected, queryable model metadata catalog", async () => {
+    const modelCatalogService = new ModelCatalogService({
+      fetcher: async () =>
+        new Response(
+          JSON.stringify({
+            openai: {
+              id: "openai",
+              name: "OpenAI",
+              models: {
+                "gpt-test": {
+                  id: "gpt-test",
+                  name: "GPT Test",
+                  description: "Test model",
+                  reasoning: true,
+                  tool_call: true,
+                  structured_output: true,
+                  open_weights: false,
+                  modalities: { input: ["text", "image"], output: ["text"] },
+                  limit: { context: 100_000, output: 20_000 },
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { ETag: '"test"' } },
+        ),
+    });
+    const { baseUrl } = await startServer(modelCatalogService);
+
+    const unauthorized = await fetch(`${baseUrl}/api/settings/models`);
+    expect(unauthorized.status).toBe(401);
+
+    const response = await fetch(
+      `${baseUrl}/api/settings/models?capability=reasoning&capability=image-input&limit=10`,
+      { headers: apiHeaders() },
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      total: 1,
+      catalogModelCount: 1,
+      models: [{ id: "gpt-test", reasoning: true }],
+    });
+
+    const invalid = await fetch(`${baseUrl}/api/settings/models?page=0`, {
+      headers: apiHeaders(),
+    });
+    expect(invalid.status).toBe(400);
   });
 
   test("falls back to a nearby port when the preferred port is occupied", async () => {

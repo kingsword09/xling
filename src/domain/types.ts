@@ -156,6 +156,111 @@ export interface SettingsUiDocument extends SettingsUiDocumentSummary {
   validation: SettingsUiValidation;
 }
 
+export type ModelCatalogCapability =
+  | "reasoning"
+  | "tool-call"
+  | "structured-output"
+  | "image-input"
+  | "open-weights";
+
+export type ModelCatalogSort = "updated" | "name" | "context";
+
+export type ModelCatalogModality = "text" | "image" | "audio" | "video" | "pdf";
+
+export interface ModelCatalogReasoningOption {
+  type: "effort" | "toggle" | "budget_tokens";
+  values?: string[];
+  min?: number;
+  max?: number;
+}
+
+export interface ModelCatalogLimit {
+  context?: number;
+  input?: number;
+  output?: number;
+}
+
+export interface ModelCatalogModalities {
+  input: ModelCatalogModality[];
+  output: ModelCatalogModality[];
+}
+
+export interface ModelCatalogPriceTier {
+  input?: number;
+  output?: number;
+  cacheRead?: number;
+  cacheWrite?: number;
+  inputTokensAbove?: number;
+}
+
+export interface ModelCatalogPrice {
+  input?: number;
+  output?: number;
+  cacheRead?: number;
+  cacheWrite?: number;
+  reasoning?: number;
+  inputAudio?: number;
+  outputAudio?: number;
+  tiers?: ModelCatalogPriceTier[];
+}
+
+export interface ModelCatalogProviderReference {
+  id: string;
+  name: string;
+  npm?: string;
+  api?: string;
+  doc?: string;
+  env: string[];
+}
+
+export interface ModelCatalogProviderSummary
+  extends ModelCatalogProviderReference {
+  modelCount: number;
+}
+
+export interface ModelCatalogEntry {
+  key: string;
+  id: string;
+  name: string;
+  description: string;
+  family?: string;
+  provider: ModelCatalogProviderReference;
+  attachment: boolean;
+  reasoning: boolean;
+  reasoningOptions: ModelCatalogReasoningOption[];
+  toolCall: boolean;
+  structuredOutput: boolean;
+  temperature?: boolean;
+  openWeights: boolean;
+  knowledge?: string;
+  releaseDate?: string;
+  lastUpdated?: string;
+  status?: string;
+  modalities: ModelCatalogModalities;
+  limit: ModelCatalogLimit;
+  cost?: ModelCatalogPrice;
+  interleaved?: boolean | { field: string };
+}
+
+export interface ModelCatalogSource {
+  name: "models.dev";
+  url: string;
+  fetchedAt: string;
+  stale: boolean;
+}
+
+export interface ModelCatalogPage {
+  source: ModelCatalogSource;
+  providers: ModelCatalogProviderSummary[];
+  models: ModelCatalogEntry[];
+  total: number;
+  catalogModelCount: number;
+  catalogProviderCount: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+}
+
 /**
  * Launch-related types
  */

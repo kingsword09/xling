@@ -51,6 +51,30 @@ ZCode CLI Agent and ZCode Desktop App do not share configuration files:
 
 `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `PI_CODING_AGENT_DIR`, and `ZCODE_DATA_BASE_DIR` are honored. Windows paths use `%USERPROFILE%` and native separators. Pi `auth.json`, Codex `auth.json`, ZCode `credentials.json`, Factory authentication/history/session data, logs, SQLite databases, and certificates are intentionally excluded.
 
+#### AI SDK model catalog
+
+Use **模型目录** in the editor header to open an on-demand model reference panel backed by [`models.dev`](https://models.dev). The panel is code-split from the initial settings bundle and the full upstream catalog is fetched only after it is opened.
+
+It supports:
+
+- search across model ID, display name, Provider, family, and description;
+- Provider filters plus reasoning, tool-call, structured-output, image-input, and open-weight capability filters;
+- context/input/output token limits, modalities, reasoning controls, release/knowledge dates, and per-million-token reference pricing;
+- copying the raw model ID;
+- generating a configuration fragment for the currently selected file.
+
+| Active file | Generated fragment |
+|-------------|--------------------|
+| Claude `settings.json` | `env.ANTHROPIC_MODEL` model selection |
+| Codex `config.toml` | `model` and `model_context_window` |
+| Pi `models.json` | model entry with reasoning, input modalities, limits, and Pi-formatted cost tiers |
+| ZCode CLI/App `config.json` | `provider.<id>.models` entry using ZCode's native models.dev-compatible metadata |
+| Factory Droid settings | `customModels` entry with context/output limits, thinking, image support, and endpoint/key placeholders |
+
+Pi preference files, ZCode App `setting.json`, and MCP files do not accept model metadata. The panel identifies these cases and avoids generating a misleading fragment; the model ID remains independently copyable.
+
+The local server keeps a one-hour in-memory cache, revalidates with the upstream ETag, and can serve the last successful catalog as stale data during a temporary network failure. Catalog pricing and limits are reference metadata and should be checked against the Provider's official documentation before production use. No API key is required for the public catalog, and no configuration-file contents are sent upstream.
+
 ---
 
 ### settings:list
