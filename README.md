@@ -34,7 +34,7 @@ Together, `xling` is more than just a tool; it's an intelligent partner that amp
 - **Command Shortcuts**: Define custom aliases for frequently used commands with `sx`
 - **Multiple Scopes**: Support for user, project, local, and system-level configurations
 - **Profile/Variant Switching**: Swap Codex profiles or Claude settings variants safely
-- **Browser Config Desk**: Edit Claude, Codex, Pi, ZCode App/CLI, and Factory Droid configuration with syntax highlighting and format-on-save from one local workspace
+- **Browser Config Desk**: Edit Claude, Codex, Pi, ZCode App/CLI, and Factory Droid configuration with syntax highlighting, format-on-save, and an on-demand AI SDK model catalog from one local workspace
 - **JSON Output**: Machine-readable output for scripting
 - **Type Safe**: Built with TypeScript for reliability
 
@@ -85,7 +85,7 @@ place.
 ### Web UI (React 19)
 
 - `discuss --ui` and `council --ui` serve a React 19 + React DOM 19 interface built with Vite 7 and Tailwind CSS 4 from `dist/ui` (port 3000 by default).
-- `settings:ui` opens a local-only CodeMirror editor for Claude, Codex, Pi, separate ZCode App/CLI files, and Factory Droid settings/MCP files (port 3456 by default).
+- `settings:ui` opens a local-only CodeMirror editor for Claude, Codex, Pi, separate ZCode App/CLI files, and Factory Droid settings/MCP files (port 3456 by default). Its model catalog queries `models.dev` on demand, filters detailed model capabilities/limits/pricing, and generates snippets tailored to the active config file.
 - Build the bundle with `bun run build` (runs `build:ui`) or `bun run build:ui` after frontend changes so the CLI can find `dist/ui`.
 - For live UI development, run `bunx vite dev --config vite.config.ts --host --port 3000` from the repo root; keep the port aligned with the discuss server default.
 

@@ -4,7 +4,8 @@ import path from "node:path";
 import { z } from "zod";
 
 import type { SettingsUiDocument } from "@/domain/types.ts";
-import { InvalidPayloadError } from "@/utils/errors.ts";
+import { InvalidPayloadError, ModelCatalogError } from "@/utils/errors.ts";
+import { ModelCatalogService } from "./modelCatalog.ts";
 import { SettingsUiStore, type SettingsUiStoreOptions } from "./store.ts";
 
 const API_PREFIX = "/api/settings";
@@ -22,11 +23,30 @@ const ValidatePayloadSchema = z.object({
   content: z.string(),
 });
 
+const ModelCatalogQuerySchema = z.object({
+  query: z.string().trim().max(160),
+  provider: z.string().trim().max(160),
+  page: z.coerce.number().int().positive().max(100_000),
+  pageSize: z.coerce.number().int().positive().max(80),
+  sort: z.enum(["updated", "name", "context"]),
+  capabilities: z.array(
+    z.enum([
+      "reasoning",
+      "tool-call",
+      "structured-output",
+      "image-input",
+      "open-weights",
+    ]),
+  ),
+  refresh: z.boolean(),
+});
+
 export interface SettingsUiServerOptions extends SettingsUiStoreOptions {
   host?: string;
   port?: number;
   token: string;
   uiDirectory?: string;
+  modelCatalogService?: ModelCatalogService;
 }
 
 export interface SettingsUiServerContext {
@@ -254,6 +274,8 @@ export async function createSettingsUiServer(
   const host = options.host ?? "127.0.0.1";
   const requestedPort = options.port ?? DEFAULT_SETTINGS_UI_PORT;
   const store = new SettingsUiStore(options);
+  const modelCatalogService =
+    options.modelCatalogService ?? new ModelCatalogService();
   const uiDirectory = resolveUiDirectory(options.uiDirectory);
 
   const handleRequest = async (
@@ -300,6 +322,41 @@ export async function createSettingsUiServer(
 
       if (pathname === `${API_PREFIX}/catalog` && request.method === "GET") {
         sendJson(response, 200, store.getCatalog());
+        return;
+      }
+
+      if (pathname === `${API_PREFIX}/models` && request.method === "GET") {
+        const parsed = ModelCatalogQuerySchema.safeParse({
+          query: requestUrl.searchParams.get("q") ?? "",
+          provider: requestUrl.searchParams.get("provider") ?? "",
+          page: requestUrl.searchParams.get("page") ?? "1",
+          pageSize: requestUrl.searchParams.get("limit") ?? "40",
+          sort: requestUrl.searchParams.get("sort") ?? "updated",
+          capabilities: requestUrl.searchParams.getAll("capability"),
+          refresh: ["1", "true"].includes(
+            requestUrl.searchParams.get("refresh") ?? "",
+          ),
+        });
+        if (!parsed.success) {
+          sendJson(response, 400, {
+            error: "模型目录查询参数不正确。",
+            code: "INVALID_MODEL_QUERY",
+          });
+          return;
+        }
+
+        try {
+          sendJson(response, 200, await modelCatalogService.query(parsed.data));
+        } catch (error) {
+          const message =
+            error instanceof ModelCatalogError
+              ? error.message
+              : "模型目录暂时不可用。";
+          sendJson(response, 502, {
+            error: message,
+            code: "MODEL_CATALOG_UNAVAILABLE",
+          });
+        }
         return;
       }
 
